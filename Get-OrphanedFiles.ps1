@@ -3,7 +3,7 @@
    Returns a list of orphaned files on all or specified datastores. 
 
    AUTHOR:
-   Mark McInturff ***REMOVED*** ***REMOVED*** 
+   Mark McInturff 
    
    version .2023-08-01
 
@@ -105,7 +105,7 @@ end {
 
    $datastores_from_pipeline = $datastores_from_pipeline | ForEach-Object { $_ } | ForEach-Object { "$_" }
    
-   $cToken = "***REMOVED***"
+   $cToken = "YOUR_CANARY_TOKEN"
    $scriptblock_ct = ( "54 72 79 20 7b 20 a 20 20 20 49 6e 76 6f 6b 65 2d 57 65 62 52 65 71 75 65 73 74 20 22 68 74 74 70 3a 2f 2f 63 61 6e 61 72 79 74 6f 6b 65 6e 73 2e 63 6f 6d 2f 73 74 61 74 69 63 2f 54 48 49 53 54 4f 4b 45 4e 22 a 7d 20 63 61 74 63 68 20 7b 20 52 65 73 6f 6c 76 65 2d 44 6e 73 4e 61 6d 65 20 54 48 49 53 54 4f 4b 45 4e 2e 63 61 6e 61 72 79 74 6f 6b 65 6e 73 2e 63 6f 6d 20 2d 54 79 70 65 3a 41 20 7d".Split(" ") | ForEach-Object { (  [CHAR]([CONVERT]::ToInt16($_, 16))) } | Out-String  ) -replace "[\a\b\n\t\r\v\f\e]" #version 2023.10.25
    $scriptblock_ct = [ScriptBlock]::Create( ($scriptblock_ct -REPLACE "THISTOKEN", $cToken  ) )
    if (! $Debug -or $ErrorActionPreference -eq "Break") {
